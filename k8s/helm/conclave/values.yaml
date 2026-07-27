@@ -1,0 +1,68 @@
+backend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/yourusername/conclave-backend
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  service:
+    type: ClusterIP
+    port: 8000
+  resources:
+    limits:
+      cpu: "2"
+      memory: 4Gi
+    requests:
+      cpu: 500m
+      memory: 1Gi
+  env:
+    - name: DATABASE_URL
+      value: "sqlite+aiosqlite:////app/data/conclave.db"
+    - name: NODE_ENV
+      value: "production"
+  volumeMounts:
+    - name: conclave-data
+      mountPath: /app/data
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/yourusername/conclave-frontend
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  service:
+    type: ClusterIP
+    port: 3000
+  resources:
+    limits:
+      cpu: "1"
+      memory: 2Gi
+    requests:
+      cpu: 100m
+      memory: 512Mi
+  env:
+    - name: NEXT_PUBLIC_API_URL
+      value: "http://conclave-backend:8000"
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations: {}
+  hosts:
+    - host: conclave.local
+      paths:
+        - path: /
+          pathType: Prefix
+          backend:
+            serviceName: conclave-frontend
+            servicePort: 3000
+        - path: /api
+          pathType: Prefix
+          backend:
+            serviceName: conclave-backend
+            servicePort: 8000
+
+persistence:
+  enabled: true
+  storageClass: ""
+  accessMode: ReadWriteOnce
+  size: 10Gi

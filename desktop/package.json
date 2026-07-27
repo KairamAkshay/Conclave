@@ -1,0 +1,52 @@
+{
+  "name": "conclave",
+  "version": "1.0.0",
+  "description": "The AI Operating System for Open Models",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "build": "node build.js"
+  },
+  "author": "Conclave Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^29.1.1",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.8",
+    "get-port": "^7.0.0"
+  },
+  "build": {
+    "appId": "com.conclave.ai",
+    "productName": "Conclave",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "frontend-build/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../backend/dist/conclave-backend",
+        "to": "backend",
+        "filter": ["**/*"]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": ["dmg"]
+    },
+    "win": {
+      "target": ["nsis"]
+    },
+    "linux": {
+      "target": ["AppImage"]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: conclave
+description: A Helm chart for Conclave - The AI Operating System for Open Models
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

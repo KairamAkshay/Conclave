@@ -1,0 +1,177 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+/* ── Design Tokens (Conclave V2) ─────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAFAFA;
+  --bg-elevated: #FFFFFF;
+  --bg-overlay: rgba(255, 255, 255, 0.9);
+  --bg-hover: #F5F5F5;
+  --bg-active: #EFEFEF;
+
+  /* Borders */
+  --border-subtle: #F0F0F0;
+  --border-default: #ECECEC;
+  --border-strong: #E5E5E5;
+  --border-accent: rgba(255, 106, 0, 0.4);
+
+  /* Text */
+  --text-primary: #111111;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  --text-accent: #FF6A00;
+  --text-inverted: #FFFFFF;
+
+  /* Accent — Ember Orange */
+  --accent: #FF6A00;
+  --accent-hover: #E55F00;
+  --accent-muted: rgba(255, 106, 0, 0.1);
+  --accent-glow: rgba(255, 106, 0, 0.2);
+
+  /* Semantic */
+  --success: #111111; /* Keep everything monochromatic mostly, but success can be standard if needed. Spec says subtle orange pulse. */
+  --warning: #FF6A00;
+  --danger: #D92D20;
+  --info: #111111;
+
+  /* Sidebar */
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 68px;
+
+  /* Animations */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 350ms;
+}
+
+/* ── Tailwind Theme Extension ─────────────────────────────────────────────── */
+@theme inline {
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+}
+
+/* ── Base Reset ───────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* ── Selection ────────────────────────────────────────────────────────────── */
+::selection {
+  background: var(--accent-muted);
+  color: var(--text-primary);
+}
+
+/* ── Utility Classes ──────────────────────────────────────────────────────── */
+
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px var(--accent-glow), 0 0 60px rgba(255, 106, 0, 0.05);
+}
+
+.card-hover {
+  transition: transform var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-fast) var(--ease-smooth),
+    border-color var(--duration-fast) var(--ease-smooth);
+}
+.card-hover:hover {
+  transform: translateY(-1px) scale(1.01);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(255,106,0,0.4); }
+  50% { opacity: 0.6; transform: scale(0.9); box-shadow: 0 0 0 4px rgba(255,106,0,0); }
+}
+
+.timeline-node {
+  transition: all 0.3s ease-out;
+}
+
+.timeline-node-active {
+  box-shadow: 0 0 15px var(--accent-glow);
+  border-color: var(--accent) !important;
+  background: var(--bg-elevated) !important;
+}
+
+.timeline-node-finished {
+  opacity: 0.6;
+  border-color: var(--success) !important;
+}
+
+.timeline-node-error {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 15px rgba(217, 45, 32, 0.2);
+}
+
+.timeline-line {
+  position: absolute;
+  left: 9px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.timeline-line-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--accent);
+  transition: height 0.5s ease-out;
+}
+
+.status-ok { color: var(--text-primary); }
+.status-warning { color: var(--warning); }
+.status-error { color: var(--danger); }
+.status-inactive { color: var(--text-tertiary); }
