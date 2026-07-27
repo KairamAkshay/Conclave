@@ -1,7 +1,5 @@
 <div align="center">
 
-  <img src="docs/images/conclave_dashboard.png" alt="Conclave Header Banner" width="100%" style="border-radius: 12px; margin-bottom: 16px;" />
-
   <h1>🛡️ CONCLAVE — The Multi-Model Local AI Council</h1>
 
   <p><b>The Ultimate Local-First Multi-Agent Orchestration Platform.</b><br><i>Where Local Models Assemble to Deliberate, Debate, Critique, and Solve Complex Engineering Challenges on Your Machine.</i></p>
