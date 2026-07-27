@@ -11,7 +11,8 @@
     <a href="#-chapter-i-the-epic-chronicles-of-conclave-the-lore">Adventure Story</a> •
     <a href="#-chapter-ii-deep-character-specifications--guild-roster">Characters & Agents</a> •
     <a href="#-chapter-iii-hardware-capability-scorer--model-matrix">Hardware Scorer</a> •
-    <a href="#-chapter-vii-installation--battle-setup-guide">Getting Started</a>
+    <a href="#-chapter-vii-installation--battle-setup-guide">Getting Started</a> •
+    <a href="#-chapter-x-contributing--open-source">Contributing</a>
   </p>
 
 </div>
@@ -276,6 +277,27 @@ npm run dev
 
 ### 4. Open Workbench
 Open your browser and navigate to **[http://localhost:3000](http://localhost:3000)**.
+
+---
+
+## 🤝 Chapter X: Contributing & Open Source
+
+We welcome all knights, wizards, and code masters of the open-source community to join **The Conclave**! 
+
+Whether you want to:
+- 🧙‍♂️ **Create a New Custom Expert Agent** (e.g., Database Tuning, Embedded Rust, Bio-informatics)
+- 🚀 **Add New Provider Integrations** or local runtime bindings
+- 🎨 **Enhance the UI/UX Dashboard** or add visual benchmarks
+- 🐛 **Report bugs, optimize VRAM allocation, or submit feature ideas**
+
+**Feel free to contribute!** Fork the repo, open issues, and submit pull requests anytime!
+
+### How to Contribute:
+1. **Fork the Repository** on [GitHub](https://github.com/KairamAkshay/Conclave).
+2. **Create your Feature Branch**: `git checkout -b feature/my-legendary-expert`.
+3. **Commit your Changes**: `git commit -m 'feat: add new Kubernetes Expert Agent'`.
+4. **Push to the Branch**: `git push origin feature/my-legendary-expert`.
+5. **Open a Pull Request** and join the Council!
 
 ---
 
